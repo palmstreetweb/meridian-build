@@ -55,6 +55,11 @@ export interface TeamMember {
   name: string;
   role: string;
   img: string;
+  slug: string;
+  experience: string;
+  keyProject: string;
+  specialties: string[];
+  bio: string[];
 }
 
 export interface Team {
@@ -175,10 +180,58 @@ export const siteContent: SiteContent = {
   team: {
     heading: "Our Team",
     members: [
-      { name: "DREW WEBER", role: "Founder", img: "/images/team/team-01.jpg" }, // source: Pexels (free commercial)
-      { name: "JAYA DIXON", role: "Project Manager", img: "/images/team/team-02.jpg" }, // source: Pexels (free commercial)
-      { name: "REESE PLATT", role: "General Contractor", img: "/images/team/team-03.jpg" }, // source: Pexels (free commercial)
-      { name: "JAMIE KOKOT", role: "Site Engineer", img: "/images/team/team-04.jpg" }    // source: Pexels (free commercial)
+      { 
+        name: "DREW WEBER", 
+        role: "Founder", 
+        img: "/images/team/team-01.jpg", // source: Pexels (free commercial)
+        slug: "drew-weber",
+        experience: "41 Years",
+        keyProject: "PASSIVE HOUSE",
+        specialties: ["Custom Framing", "Traditional Joinery", "Timber Sourcing"],
+        bio: [
+          "Drew started building in 1985 with a hand saw, a tool belt, and a simple premise: a house is only as good as the frame underneath.",
+          "Over four decades, he has guided Meridian Build from a two-man crew into a full-scale custom home operation. He still spends three days a week on-site, checking studs and double-checking joints. If it isn't plumb, Drew will have it torn down and rebuilt before the concrete cures."
+        ]
+      },
+      { 
+        name: "JAYA DIXON", 
+        role: "Project Manager", 
+        img: "/images/team/team-02.jpg", // source: Pexels (free commercial)
+        slug: "jaya-dixon",
+        experience: "12 Years",
+        keyProject: "STUDIO SHED",
+        specialties: ["Project Scheduling", "Vendor Relations", "Sustainability Compliance"],
+        bio: [
+          "Jaya coordinates all materials, subcontractors, and timelines across our builds. She keeps the jobsite running smoothly and coordinates directly with architectural teams.",
+          "With a background in civil engineering, Jaya ensures that every structural calculation matches real-world execution. She specializes in scheduling complex projects and maintaining budget compliance without compromising on craftsmanship."
+        ]
+      },
+      { 
+        name: "REESE PLATT", 
+        role: "General Contractor", 
+        img: "/images/team/team-03.jpg", // source: Pexels (free commercial)
+        slug: "reese-platt",
+        experience: "18 Years",
+        keyProject: "WRAPAROUND DECK",
+        specialties: ["Concrete Pouring", "Roof Framing", "Exterior Finishes"],
+        bio: [
+          "Reese is our boots-on-the-ground general contractor. He leads the framing crew and translates architectural blueprints into solid wood structures.",
+          "Known for his work ethic and problem-solving, Reese has spent his entire career in residential construction. He believes in hands-on work and mentors our apprentice carpenters on-site."
+        ]
+      },
+      { 
+        name: "JAMIE KOKOT", 
+        role: "Site Engineer", 
+        img: "/images/team/team-04.jpg", // source: Pexels (free commercial)
+        slug: "jamie-kokot",
+        experience: "8 Years",
+        keyProject: "ROOF EXPANSION",
+        specialties: ["Structural Engineering", "CAD Drafting", "Energy Modeling"],
+        bio: [
+          "Jamie calculates structural loads, designs joint connections, and runs energy efficiency simulations for our green builds.",
+          "She bridges the gap between digital blueprint design and practical jobsite engineering. Jamie makes sure our builds exceed municipal environmental codes while maintaining the raw, industrial aesthetic our clients expect."
+        ]
+      }
     ]
   },
   testimonials: {
