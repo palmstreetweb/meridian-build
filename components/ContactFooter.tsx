@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { SocialIcon } from './icons';
 import { Contact, Footer } from '../lib/content';
 
@@ -10,6 +10,26 @@ interface ContactFooterProps {
 }
 
 export const ContactFooter: React.FC<ContactFooterProps> = ({ contactContent, footerContent }) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    projectType: '',
+    message: '',
+  });
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Simulate API request
+    setIsSubmitted(true);
+    setFormData({ name: '', email: '', projectType: '', message: '' });
+  };
+
   return (
     <footer 
       id="contact" 
@@ -77,32 +97,97 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ contactContent, fo
             </address>
           </div>
 
-          {/* Blueprint Newsletter / Quick links */}
+          {/* Blueprint Contact Form Col */}
           <div className="flex flex-col gap-4">
             <h3 className="font-display text-xl font-bold uppercase tracking-tight text-cream">
-              NEWSLETTER
+              GET IN TOUCH
             </h3>
-            <p className="font-mono text-xs text-white/70 leading-relaxed">
-              Get monthly updates on framing specs, timber design, and construction guides.
-            </p>
-            <form 
-              onSubmit={(e) => e.preventDefault()} 
-              className="flex border border-white/20 hover:border-white/40 focus-within:border-white transition-colors"
-            >
-              <input 
-                type="email" 
-                placeholder="EMAIL ADDRESS" 
-                aria-label="Email Address for newsletter"
-                className="bg-transparent text-white px-4 py-3 text-xs font-mono w-full focus:outline-none placeholder-white/30"
-                required
-              />
-              <button 
-                type="submit" 
-                className="bg-white text-blue font-mono text-xs font-bold px-6 hover:bg-cream active:scale-95 transition-all outline-none"
-              >
-                SUBMIT
-              </button>
-            </form>
+            
+            {isSubmitted ? (
+              <div className="border border-white/20 p-6 flex flex-col items-center justify-center text-center gap-4 bg-white/5">
+                <span className="font-display text-2xl font-black uppercase text-cream">MESSAGE SENT</span>
+                <p className="font-mono text-[11px] text-white/80 leading-relaxed">
+                  Thank you. Your build request has been received. Our team will review the specifications and reach out within 48 hours.
+                </p>
+                <button 
+                  onClick={() => setIsSubmitted(false)} 
+                  className="underline font-mono text-[9px] tracking-wider text-cream/70 hover:text-white uppercase mt-2 outline-none"
+                >
+                  SEND ANOTHER MESSAGE
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-3 font-mono text-xs">
+                
+                {/* Name Field */}
+                <input 
+                  type="text" 
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="YOUR NAME" 
+                  aria-label="Your Name"
+                  className="bg-transparent text-white border border-white/20 px-4 py-3 text-xs w-full focus:outline-none focus:border-white placeholder-white/30 transition-colors"
+                  required
+                />
+
+                {/* Email Field */}
+                <input 
+                  type="email" 
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="EMAIL ADDRESS" 
+                  aria-label="Email Address"
+                  className="bg-transparent text-white border border-white/20 px-4 py-3 text-xs w-full focus:outline-none focus:border-white placeholder-white/30 transition-colors"
+                  required
+                />
+
+                {/* Project Type Dropdown */}
+                <select 
+                  name="projectType"
+                  value={formData.projectType}
+                  onChange={handleChange}
+                  aria-label="Project Type"
+                  className="bg-transparent text-white border border-white/20 px-4 py-3 text-xs w-full focus:outline-none focus:border-white transition-colors appearance-none"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
+                    backgroundPosition: 'right 1rem center',
+                    backgroundRepeat: 'no-repeat',
+                    backgroundSize: '1em',
+                    paddingRight: '2.5rem'
+                  }}
+                  required
+                >
+                  <option value="" className="bg-blue text-white">SELECT PROJECT TYPE</option>
+                  <option value="custom-home" className="bg-blue text-white">CUSTOM HOME</option>
+                  <option value="deck-outdoor" className="bg-blue text-white">DECKS & OUTDOOR</option>
+                  <option value="additions-renos" className="bg-blue text-white">ADDITIONS & RENOS</option>
+                  <option value="green-building" className="bg-blue text-white">GREEN BUILDING</option>
+                  <option value="other" className="bg-blue text-white">OTHER</option>
+                </select>
+
+                {/* Message Textarea */}
+                <textarea 
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="PROJECT DETAILS / MESSAGE" 
+                  aria-label="Message Details"
+                  rows={3}
+                  className="bg-transparent text-white border border-white/20 px-4 py-3 text-xs w-full focus:outline-none focus:border-white placeholder-white/30 transition-colors resize-none"
+                  required
+                />
+
+                {/* Submit button */}
+                <button 
+                  type="submit" 
+                  className="bg-white text-blue font-mono text-xs font-bold py-3 hover:bg-cream active:scale-98 transition-all outline-none uppercase"
+                >
+                  SUBMIT SPECIFICATION
+                </button>
+              </form>
+            )}
           </div>
 
         </div>
