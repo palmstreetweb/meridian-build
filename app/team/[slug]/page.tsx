@@ -173,10 +173,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
       </main>
 
       {/* Footer Layout */}
-      <ContactFooter 
-        contactContent={siteContent.contact} 
-        footerContent={siteContent.footer} 
-      />
+      <ContactFooter footerContent={siteContent.footer} />
     </>
   );
 }

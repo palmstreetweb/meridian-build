@@ -8,6 +8,7 @@ import { CtaBand } from '../components/CtaBand';
 import { History } from '../components/History';
 import { Team } from '../components/Team';
 import { Testimonials } from '../components/Testimonials';
+import { ContactSection } from '../components/ContactSection';
 import { ContactFooter } from '../components/ContactFooter';
 
 export default function Home() {
@@ -23,12 +24,10 @@ export default function Home() {
         <History historyContent={siteContent.history} />
         <Team teamContent={siteContent.team} />
         <Testimonials testimonialsContent={siteContent.testimonials} />
+        <ContactSection contactContent={siteContent.contact} />
       </main>
 
-      <ContactFooter 
-        contactContent={siteContent.contact} 
-        footerContent={siteContent.footer} 
-      />
+      <ContactFooter footerContent={siteContent.footer} />
     </>
   );
 }
