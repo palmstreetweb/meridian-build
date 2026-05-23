@@ -84,7 +84,7 @@ https.get(url, { headers }, (res) => {
         }
 
         const filePath = path.join(targetPath, filename);
-        const imageUrl = photo.src.large;
+        const imageUrl = photo.src.large2x || photo.src.large;
 
         console.log(`Downloading: ${imageUrl} -> ${filePath}`);
 
