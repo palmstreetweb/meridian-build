@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { MenuIcon, SocialIcon } from './icons';
 import { MobileMenu } from './MobileMenu';
 import { Nav } from '../lib/content';
@@ -12,25 +14,27 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ navContent, brandName }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === '/';
 
   const desktopLinks = [
-    { label: 'SERVICES', href: '#services' },
-    { label: 'PROJECTS', href: '#projects' },
-    { label: 'HISTORY', href: '#history' },
-    { label: 'TEAM', href: '#team' },
-    { label: 'TESTIMONIALS', href: '#testimonials' },
+    { label: 'SERVICES', href: isHome ? '#services' : '/#services' },
+    { label: 'PROJECTS', href: isHome ? '#projects' : '/#projects' },
+    { label: 'HISTORY', href: isHome ? '#history' : '/#history' },
+    { label: 'TEAM', href: isHome ? '#team' : '/#team' },
+    { label: 'TESTIMONIALS', href: isHome ? '#testimonials' : '/#testimonials' },
   ];
 
   return (
     <header className="w-full bg-blue text-white py-6 px-6 md:px-12 relative z-50">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Brand Name / Logo */}
-        <a 
-          href="#" 
+        <Link 
+          href="/" 
           className="font-display text-2xl md:text-3xl font-black tracking-tighter hover:text-cream transition-colors duration-200 outline-none"
         >
           {brandName}
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-8">
@@ -64,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({ navContent, brandName }) => {
 
           {/* Get In Touch Button */}
           <a
-            href="#contact"
+            href={isHome ? '#contact' : '/#contact'}
             className="px-6 py-2.5 border border-white hover:bg-white hover:text-blue hover:scale-105 active:scale-95 rounded-full font-mono text-xs font-bold tracking-wider uppercase transition-all duration-200 outline-none"
           >
             {navContent.cta}
@@ -74,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ navContent, brandName }) => {
         {/* Mobile Navigation Trigger */}
         <div className="flex lg:hidden items-center gap-4">
           <a
-            href="#contact"
+            href={isHome ? '#contact' : '/#contact'}
             className="px-4 py-2 border border-white hover:bg-white hover:text-blue rounded-full font-mono text-[10px] font-bold tracking-wider uppercase transition-all outline-none"
           >
             {navContent.cta}

@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { XIcon, SocialIcon } from './icons';
 import { Nav } from '../lib/content';
 
@@ -80,13 +82,16 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navCont
 
   if (!isOpen) return null;
 
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+
   const links = [
-    { label: 'SERVICES', href: '#services' },
-    { label: 'PROJECTS', href: '#projects' },
-    { label: 'HISTORY', href: '#history' },
-    { label: 'TEAM', href: '#team' },
-    { label: 'TESTIMONIALS', href: '#testimonials' },
-    { label: 'CONTACT', href: '#contact' },
+    { label: 'SERVICES', href: isHome ? '#services' : '/#services' },
+    { label: 'PROJECTS', href: isHome ? '#projects' : '/#projects' },
+    { label: 'HISTORY', href: isHome ? '#history' : '/#history' },
+    { label: 'TEAM', href: isHome ? '#team' : '/#team' },
+    { label: 'TESTIMONIALS', href: isHome ? '#testimonials' : '/#testimonials' },
+    { label: 'CONTACT', href: isHome ? '#contact' : '/#contact' },
   ];
 
   return (
@@ -99,9 +104,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navCont
     >
       {/* Top Header Row inside Mobile Menu */}
       <div className="flex justify-between items-center w-full">
-        <span className="font-display text-2xl font-black tracking-tight">
+        <Link 
+          href="/" 
+          onClick={onClose}
+          className="font-display text-2xl font-black tracking-tight hover:text-cream outline-none"
+        >
           MERIDIAN BUILD
-        </span>
+        </Link>
         <button
           onClick={onClose}
           aria-label="Close menu"
@@ -141,7 +150,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navCont
             ))}
           </div>
           <a
-            href="#contact"
+            href={isHome ? '#contact' : '/#contact'}
             onClick={onClose}
             className="px-6 py-3 border border-white rounded-full font-mono text-xs tracking-wider uppercase hover:bg-white hover:text-blue active:scale-95 transition-all text-center min-w-[140px] inline-block outline-none"
           >
